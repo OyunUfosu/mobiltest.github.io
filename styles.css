@@ -1,0 +1,1184 @@
+:root {
+    --primary-color: #3498db;
+    --secondary-color: #2ecc71;
+    --danger-color: #e74c3c;
+    --warning-color: #f39c12;
+    --dark-color: #34495e;
+    --light-color: #ecf0f1;
+    --white: #ffffff;
+    --shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+}
+
+body {
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    margin: 0;
+    padding: 20px;
+    background-color: #f8f9fa;
+    color: #333;
+}
+
+.container {
+    max-width: 1200px;
+    margin: 0 auto;
+}
+
+header {
+    text-align: center;
+    margin-bottom: 30px;
+    color: var(--dark-color);
+}
+
+header h1 {
+    font-size: 2.5rem;
+    margin: 0;
+}
+
+header h1 i {
+    margin-right: 10px;
+    color: var(--primary-color);
+}
+
+.card {
+    background-color: var(--white);
+    border-radius: 10px;
+    padding: 25px;
+    margin-bottom: 30px;
+    box-shadow: var(--shadow);
+}
+
+h2 {
+    color: var(--dark-color);
+    margin-top: 0;
+    margin-bottom: 20px;
+    display: flex;
+    align-items: center;
+}
+
+h2 i {
+    margin-right: 10px;
+    color: var(--primary-color);
+}
+
+.table-controls {
+    margin-bottom: 20px;
+    display: flex;
+    gap: 10px;
+    flex-wrap: wrap;
+}
+
+button {
+    padding: 10px 15px;
+    border: none;
+    border-radius: 5px;
+    cursor: pointer;
+    font-weight: 600;
+    transition: all 0.3s ease;
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+}
+
+.btn-primary {
+    background-color: var(--primary-color);
+    color: white;
+}
+
+.btn-primary:hover {
+    background-color: #2980b9;
+    transform: translateY(-2px);
+}
+
+.btn-success {
+    background-color: var(--secondary-color);
+    color: white;
+}
+
+.btn-success:hover {
+    background-color: #27ae60;
+    transform: translateY(-2px);
+}
+
+.btn-danger {
+    background-color: var(--danger-color);
+    color: white;
+}
+
+.btn-danger:hover {
+    background-color: #c0392b;
+}
+
+.btn-icon {
+    padding: 5px 8px;
+    background: transparent;
+    color: var(--dark-color);
+    font-size: 0.9rem;
+}
+
+.btn-icon:hover {
+    color: var(--primary-color);
+    background: rgba(0, 0, 0, 0.05);
+    transform: none;
+}
+
+.table-container {
+    overflow-x: auto;
+}
+
+table {
+    width: 100%;
+    border-collapse: collapse;
+    margin-bottom: 20px;
+    min-width: 600px;
+}
+
+th, td {
+    border: 1px solid #ddd;
+    padding: 12px 15px;
+    text-align: left;
+    position: relative;
+}
+
+th {
+    background-color: var(--light-color);
+    font-weight: 600;
+    color: var(--dark-color);
+}
+
+td[contenteditable="true"] {
+    background-color: var(--white);
+    min-width: 100px;
+}
+
+td[contenteditable="true"]:focus {
+    background-color: #f8f9fa;
+    outline: 2px solid var(--primary-color);
+}
+
+.deleteRow {
+    padding: 8px 12px;
+}
+
+.chart-types {
+    display: flex;
+    gap: 10px;
+    margin-bottom: 20px;
+    flex-wrap: wrap;
+}
+
+.chart-btn {
+    background-color: var(--light-color);
+    color: var(--dark-color);
+}
+
+.chart-btn.active {
+    background-color: var(--primary-color);
+    color: white;
+}
+
+.chart-btn:hover:not(.active) {
+    background-color: #d6eaf8;
+}
+
+.chart-container {
+    width: 100%;
+    height: 500px;
+    background-color: white;
+    border-radius: 8px;
+    padding: 20px;
+    box-shadow: 0 2px 4px rgba(0, 0, 0, 0.05);
+}
+
+.edit-header, .delete-col {
+    margin-left: 5px;
+    opacity: 0;
+    transition: opacity 0.2s;
+}
+
+th:hover .edit-header, 
+th:hover .delete-col {
+    opacity: 1;
+}
+
+/* Responsive adjustments */
+@media (max-width: 768px) {
+    .chart-types {
+        flex-direction: column;
+    }
+    
+    .chart-btn, #downloadPdf {
+        width: 100%;
+        justify-content: center;
+    }
+    
+    header h1 {
+        font-size: 1.8rem;
+    }
+}
+/* Video modal stilleri */
+#introVideoModal {
+    position: fixed;
+    inset: 0;
+    z-index: 9999;
+}
+
+.video-overlay {
+    width: 100%;
+    height: 100%;
+    backdrop-filter: blur(8px);
+    background-color: rgba(0, 0, 0, 0.3);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+.video-container {
+    position: relative;
+    background: white;
+    border-radius: 12px;
+    box-shadow: 0 8px 20px rgba(0, 0, 0, 0.25);
+    padding: 15px;
+    max-width: 720px;
+    width: 90%;
+}
+
+.video-container video {
+    width: 100%;
+    height: auto;
+    border-radius: 8px;
+}
+
+/* Çarpı butonu */
+#closeVideoBtn {
+    position: absolute;
+    top: 10px;
+    right: 10px;
+    background: transparent;
+    border: none;
+    font-size: 24px;
+    color: #333;
+    cursor: pointer;
+    z-index: 10000;
+}
+
+#closeVideoBtn:hover {
+    color: #e74c3c;
+}
+
+.chart-types {
+    display: flex;
+    gap: 10px;
+    margin-bottom: 20px;
+    flex-wrap: wrap;
+    justify-content: flex-start;
+}
+
+/* Scatter plot için ek stiller */
+.fa-dot-circle {
+    margin-right: 5px;
+}
+
+.chart-container canvas {
+    background-color: white;
+}
+/* styles.css dosyasına ekleyin */
+#importData {
+    background-color: #9b59b6;
+}
+
+#importData:hover {
+    background-color: #8e44ad;
+}
+
+.file-input-label {
+    display: inline-block;
+    padding: 10px 15px;
+    background-color: var(--primary-color);
+    color: white;
+    border-radius: 5px;
+    cursor: pointer;
+    font-weight: 600;
+    transition: all 0.3s ease;
+    margin-right: 10px;
+}
+
+.file-input-label:hover {
+    background-color: #2980b9;
+    transform: translateY(-2px);
+}
+
+.file-input-label i {
+    margin-right: 8px;
+}
+/* styles.css dosyasına ekleyin */
+.toast {
+    position: fixed;
+    top: 20px;
+    right: 20px;
+    padding: 12px 20px;
+    border-radius: 5px;
+    color: white;
+    font-weight: 500;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+    z-index: 10000;
+    opacity: 1;
+    transition: opacity 0.5s ease;
+}
+
+.toast-info {
+    background-color: #3498db;
+}
+
+.toast-success {
+    background-color: #2ecc71;
+}
+
+.toast-error {
+    background-color: #e74c3c;
+}
+
+.fade-out {
+    opacity: 0;
+}
+/* Renk seçici modal */
+.modal {
+    display: none;
+    position: fixed;
+    z-index: 1000;
+    left: 0;
+    top: 0;
+    width: 100%;
+    height: 100%;
+    background-color: rgba(0, 0, 0, 0.4);
+}
+
+.modal-content {
+    background-color: #fefefe;
+    margin: 15% auto;
+    padding: 20px;
+    border-radius: 8px;
+    width: 300px;
+    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+}
+
+.modal-content h3 {
+    margin-top: 0;
+}
+
+.close {
+    color: #aaa;
+    float: right;
+    font-size: 28px;
+    font-weight: bold;
+    cursor: pointer;
+}
+
+.close:hover {
+    color: black;
+}
+
+#selectedColor {
+    width: 100%;
+    height: 50px;
+    margin: 15px 0;
+}
+/* Renk paleti stilleri */
+.palette-item {
+    display: flex;
+    align-items: center;
+    margin-bottom: 10px;
+    gap: 10px;
+}
+
+.palette-color {
+    width: 50px;
+    height: 30px;
+    border: 1px solid #ddd;
+    border-radius: 4px;
+}
+
+.remove-color {
+    color: var(--danger-color);
+}
+
+#paletteContainer {
+    margin: 15px 0;
+    max-height: 300px;
+    overflow-y: auto;
+}
+/* styles.css dosyasına ekleyin */
+#saveData {
+    background-color: #16a085;
+}
+
+#saveData:hover {
+    background-color: #1abc9c;
+}
+
+#loadData {
+    background-color: #d35400;
+}
+
+#loadData:hover {
+    background-color: #e67e22;
+}
+/* Pasta ve doughnut grafiklerindeki etiketler için ek stiller */
+.chartjs-plugin-datalabels {
+    text-shadow: 1px 1px 2px rgba(0, 0, 0, 0.7);
+}
+
+/* Koyu renkli dilimlerde daha iyi okunabilirlik için */
+.dark-slice-label {
+    color: white !important;
+}
+
+.light-slice-label {
+    color: #333 !important;
+}
+.fa-chart-area {
+    margin-right: 5px;
+}
+.fa-circle {
+    margin-right: 5px;
+}
+
+/* Bubble grafiği için ek stiller */
+.chart-container .bubble-chart {
+    background-color: white;
+}
+/* Stacked Bar Grafiği için ek stiller */
+.chart-container .stacked-bar-chart {
+    background-color: white;
+}
+
+.fa-chart-bar.stacked {
+    color: #333;
+}
+/* Gösterge ve Mum Grafiği butonları için özel stiller */
+.chart-btn[data-type="doughnut"] i {
+    color: #333;
+}
+
+.chart-btn[data-type="candlestick"] i {
+    color: #333;
+}
+
+/* İkon boyutlarını eşitlemek için */
+.chart-btn i {
+    width: 16px;
+    text-align: center;
+}
+/* Heatmap için ek stiller */
+.chart-btn[data-type="heatmap"] i {
+    color: #333;
+}
+
+.chart-container .heatmap-chart {
+    background-color: white;
+}
+/* Histogram grafiği için ek stiller */
+.chart-btn[data-type="histogram"] i {
+    color: #333;
+}
+
+.chart-container .histogram-chart {
+    background-color: white;
+}
+/* Gauge grafiği için ek stiller */
+.chart-btn[data-type="gauge"] i {
+    color: #333;
+}
+
+.chart-container .gauge-chart {
+    background-color: white;
+}
+
+/* Gauge grafiği özel stilleri */
+.gauge-container {
+    position: relative;
+    width: 100%;
+    height: 100%;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+}
+
+.gauge-value {
+    position: absolute;
+    font-size: 2rem;
+    font-weight: bold;
+    color: var(--dark-color);
+}
+/* Progress Donut için ek stiller */
+.chart-btn[data-type="progressDonut"] i {
+    color: #333;
+}
+
+.chart-container .progress-donut {
+    background-color: white;
+}
+
+.progress-donut-text {
+    font-size: 2rem;
+    font-weight: bold;
+    text-align: center;
+}
+/* Treemap grafiği için ek stiller */
+.chart-btn[data-type="treemap"] i {
+    color: #333;
+}
+
+.chart-container .treemap-chart {
+    background-color: white;
+}
+
+/* Treemap hücreleri için stil */
+.treemap-cell {
+    border: 1px solid #fff;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: white;
+    font-weight: bold;
+    text-align: center;
+    overflow: hidden;
+    box-sizing: border-box;
+    position: absolute;
+}
+/* Violin Plot için ek stiller */
+.chart-btn[data-type="violin"] i {
+    color: #333;
+}
+
+.chart-container .violin-chart {
+    background-color: white;
+}
+/* Boxplot grafiği için ek stiller */
+.chart-btn[data-type="boxplot"] i {
+    color: #333;
+}
+
+.chart-container .boxplot-chart {
+    background-color: white;
+}
+/* Stream Graph için ek stiller */
+.chart-btn[data-type="stream"] i {
+    color: #333;
+}
+
+.chart-container .stream-chart {
+    background-color: white;
+}
+
+.fa-wave-square {
+    margin-right: 5px;
+}
+/* Grafik önerisi modalı stilleri */
+#recommendationModal .modal-content {
+    width: 500px;
+    max-width: 90%;
+}
+
+.recommendation-item {
+    padding: 12px 15px;
+    margin-bottom: 10px;
+    border: 1px solid #ddd;
+    border-radius: 5px;
+    cursor: pointer;
+    transition: all 0.2s;
+}
+
+.recommendation-item:hover {
+    background-color: #f5f5f5;
+}
+
+.recommendation-item.selected {
+    border-color: var(--primary-color);
+    background-color: rgba(52, 152, 219, 0.1);
+}
+
+.recommendation-item h4 {
+    margin: 0 0 5px 0;
+    display: flex;
+    justify-content: space-between;
+}
+
+.recommendation-item p {
+    margin: 0;
+    color: #666;
+    font-size: 0.9em;
+}
+
+.recommendation-item .score {
+    color: var(--secondary-color);
+    font-weight: bold;
+}
+
+/* Öneri butonu stili */
+#recommendChart {
+    background-color: #9b59b6;
+}
+
+#recommendChart:hover {
+    background-color: #8e44ad;
+}
+/* Modal pozisyonunu düzelt */
+#recommendationModal {
+    display: none;
+    position: fixed;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    z-index: 1000;
+    background-color: white;
+    padding: 20px;
+    border-radius: 8px;
+    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.2);
+    max-height: 80vh;
+    overflow-y: auto;
+}
+
+/* Modal içeriği için genişlik ayarı */
+#recommendationModal .modal-content {
+    width: 100%;
+    max-width: 500px;
+    margin: 0 auto;
+}
+
+/* Modal kapatma butonu */
+.close-recommendation {
+    position: absolute;
+    top: 10px;
+    right: 10px;
+    font-size: 24px;
+    cursor: pointer;
+    color: #aaa;
+}
+
+.close-recommendation:hover {
+    color: #333;
+}
+
+/* Öneri listesi için scroll */
+#recommendationResults {
+    max-height: 60vh;
+    overflow-y: auto;
+    margin: 15px 0;
+}
+/* Yeni eklenen stiller */
+.format-options {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    margin: 20px 0;
+}
+
+.format-btn {
+    padding: 12px 15px;
+    border: none;
+    border-radius: 5px;
+    background-color: var(--light-color);
+    color: var(--dark-color);
+    cursor: pointer;
+    font-weight: 600;
+    transition: all 0.3s ease;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+}
+
+.format-btn:hover {
+    background-color: #d6eaf8;
+}
+
+.format-btn i {
+    font-size: 1.2em;
+}
+
+.close-modal {
+    color: #aaa;
+    float: right;
+    font-size: 28px;
+    font-weight: bold;
+    cursor: pointer;
+}
+
+.close-modal:hover {
+    color: black;
+}
+#shareData {
+    background-color: #1abc9c;
+}
+
+#shareData:hover {
+    background-color: #16a085;
+}
+/* Paylaşım modalı stilleri */
+#shareModal .modal-content {
+    width: 500px;
+    max-width: 90%;
+}
+
+.share-url-container {
+    display: flex;
+    margin: 15px 0;
+}
+
+#shareUrlInput {
+    flex-grow: 1;
+    padding: 10px;
+    border: 1px solid #ddd;
+    border-radius: 4px 0 0 4px;
+    font-size: 14px;
+}
+
+#copyShareUrl {
+    border-radius: 0 4px 4px 0;
+    white-space: nowrap;
+}
+
+.share-actions {
+    display: flex;
+    gap: 10px;
+    margin: 15px 0;
+}
+
+.share-actions .btn-primary {
+    flex: 1;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+}
+
+.share-note {
+    color: #666;
+    font-size: 0.9em;
+    margin-top: 20px;
+}
+
+.close-share-modal {
+    color: #aaa;
+    float: right;
+    font-size: 28px;
+    font-weight: bold;
+    cursor: pointer;
+}
+
+.close-share-modal:hover {
+    color: black;
+}
+/* Sesli giriş için ek stiller */
+#voiceInput.listening {
+    background-color: var(--danger-color);
+    animation: pulse 1.5s infinite;
+}
+
+@keyframes pulse {
+    0% {
+        box-shadow: 0 0 0 0 rgba(231, 76, 60, 0.7);
+    }
+    70% {
+        box-shadow: 0 0 0 10px rgba(231, 76, 60, 0);
+    }
+    100% {
+        box-shadow: 0 0 0 0 rgba(231, 76, 60, 0);
+    }
+}
+
+.voice-status {
+    margin-left: 10px;
+    font-size: 0.9em;
+    color: var(--dark-color);
+}
+/* Sürükle-bırak stilleri */
+[draggable="true"] {
+    cursor: grab;
+}
+
+[draggable="true"]:active {
+    cursor: grabbing;
+}
+
+/* Sütun sürükleme sırasında hedef alanı vurgula */
+th.drop-target {
+    border: 2px dashed var(--primary-color);
+    background-color: rgba(52, 152, 219, 0.1);
+}
+
+/* Renk paleti sürükleme stilleri */
+.palette-item.drop-target {
+    border: 2px dashed var(--primary-color);
+    background-color: rgba(52, 152, 219, 0.1);
+}
+
+/* Grafik elemanları için sürükle-bırak stilleri */
+.chart-element {
+    position: absolute;
+    padding: 5px 10px;
+    background-color: white;
+    border: 1px solid #ddd;
+    border-radius: 4px;
+    cursor: move;
+    z-index: 10;
+    box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+}
+
+.chart-element:hover {
+    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.15);
+}
+/* Gantt Grafiği için ek stiller */
+.chart-btn[data-type="gantt"] i {
+    color: #333;
+}
+
+.chart-container .gantt-chart {
+    background-color: white;
+}
+
+.gantt-task {
+    position: absolute;
+    height: 20px;
+    border-radius: 3px;
+    background-color: var(--primary-color);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: white;
+    font-size: 12px;
+    font-weight: bold;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+    padding: 0 5px;
+}
+
+.gantt-axis {
+    position: relative;
+    height: 40px;
+    border-bottom: 1px solid #ddd;
+    margin-bottom: 10px;
+}
+
+.gantt-axis-label {
+    position: absolute;
+    bottom: 5px;
+    transform: translateX(-50%);
+    font-size: 12px;
+}
+
+.gantt-task-label {
+    position: absolute;
+    left: 0;
+    width: 150px;
+    padding-right: 10px;
+    text-align: right;
+    font-size: 12px;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+}
+
+.gantt-row {
+    position: relative;
+    height: 30px;
+    margin-bottom: 5px;
+}
+/* Matrix Grafiği için stiller */
+.chart-btn[data-type="matrix"] i {
+    color: #333;
+}
+
+.matrix-container {
+    display: grid;
+    width: 100%;
+    height: 100%;
+}
+
+.matrix-cell {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border: 1px solid #eee;
+    font-size: 12px;
+    transition: all 0.3s;
+}
+
+.matrix-cell:hover {
+    transform: scale(1.05);
+    z-index: 2;
+    box-shadow: 0 0 10px rgba(0,0,0,0.2);
+}
+
+.matrix-header {
+    font-weight: bold;
+    background-color: #f5f5f5;
+}
+
+.matrix-corner {
+    background-color: #f5f5f5;
+    font-weight: bold;
+}
+
+/* Timeline Grafiği için ek stiller */
+.chart-btn[data-type="timeline"] i {
+    color: #333;
+}
+
+.chart-container .timeline-chart {
+    background-color: white;
+}
+
+.timeline-event {
+    position: absolute;
+    padding: 8px 12px;
+    border-radius: 4px;
+    color: white;
+    font-size: 12px;
+    font-weight: bold;
+    text-align: center;
+    cursor: pointer;
+    transition: all 0.3s;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+    z-index: 2;
+}
+
+.timeline-event:hover {
+    transform: scale(1.05);
+    box-shadow: 0 4px 8px rgba(0,0,0,0.2);
+    z-index: 3;
+}
+
+.timeline-axis {
+    position: relative;
+    height: 40px;
+    border-top: 2px solid #333;
+    margin: 20px 0;
+}
+
+.timeline-tick {
+    position: absolute;
+    top: 0;
+    height: 10px;
+    width: 1px;
+    background-color: #333;
+}
+
+.timeline-tick-label {
+    position: absolute;
+    top: 15px;
+    transform: translateX(-50%);
+    font-size: 11px;
+    color: #666;
+    white-space: nowrap;
+}
+
+.timeline-connector {
+    position: absolute;
+    height: 1px;
+    background-color: #3498db;
+    opacity: 0.3;
+    z-index: 1;
+}
+
+/* Mobil cihazlar için PWA optimizasyonları */
+@media (max-width: 768px) {
+    /* Dokunma hedefleri için minimum boyut */
+    button, 
+    .chart-btn,
+    .btn-primary,
+    .btn-success,
+    .btn-danger {
+        min-height: 44px;
+        min-width: 44px;
+        padding: 12px 16px;
+    }
+    
+    /* Tablo için mobil uyumluluk */
+    .table-container {
+        -webkit-overflow-scrolling: touch;
+    }
+    
+    /* Grafik container'ı için mobil boyutlar */
+    .chart-container {
+        height: 400px;
+    }
+    
+    /* Header için mobil boyutlar */
+    header h1 {
+        font-size: 1.5rem;
+    }
+    
+    /* Modal'lar için mobil optimizasyon */
+    .modal-content {
+        width: 90% !important;
+        margin: 10% auto;
+    }
+    
+    /* Video modal'ı için mobil boyutlar */
+    .video-container {
+        padding: 10px;
+    }
+    
+    /* Toast mesajları için mobil stil */
+    .toast {
+        left: 10px;
+        right: 10px;
+        top: 10px;
+        width: auto;
+    }
+}
+
+/* Koyu mod desteği */
+@media (prefers-color-scheme: dark) {
+    body {
+        background-color: #121212;
+        color: #ffffff;
+    }
+    
+    .card {
+        background-color: #1e1e1e;
+        color: #ffffff;
+    }
+    
+    th, td {
+        border-color: #333;
+    }
+    
+    td[contenteditable="true"] {
+        background-color: #2d2d2d;
+        color: #ffffff;
+    }
+    
+    td[contenteditable="true"]:focus {
+        background-color: #3d3d3d;
+    }
+    
+    .chart-container {
+        background-color: #1e1e1e;
+    }
+    
+    .chart-btn {
+        background-color: #2d2d2d;
+        color: #ffffff;
+    }
+    
+    .chart-btn.active {
+        background-color: #3498db;
+        color: white;
+    }
+}
+
+/* Tam ekran modu için */
+@media (display-mode: standalone) {
+    body {
+        padding-top: env(safe-area-inset-top);
+        padding-bottom: env(safe-area-inset-bottom);
+        padding-left: env(safe-area-inset-left);
+        padding-right: env(safe-area-inset-right);
+    }
+    
+    header {
+        margin-top: env(safe-area-inset-top);
+    }
+    
+    /* iOS için notch alanını yönet */
+    .container {
+        padding-top: constant(safe-area-inset-top);
+        padding-top: env(safe-area-inset-top);
+    }
+}
+
+/* Yatay mod için */
+@media (orientation: landscape) and (max-height: 500px) {
+    .chart-container {
+        height: 300px;
+    }
+    
+    .chart-types {
+        flex-wrap: nowrap;
+        overflow-x: auto;
+        padding-bottom: 5px;
+    }
+    
+    .chart-btn {
+        flex-shrink: 0;
+    }
+}
+
+/* Yüksek DPI ekranlar için */
+@media (-webkit-min-device-pixel-ratio: 2), (min-resolution: 192dpi) {
+    button, 
+    .chart-btn {
+        border-width: 0.5px;
+    }
+}
+
+/* Çok küçük ekranlar için */
+@media (max-width: 320px) {
+    .table-controls {
+        flex-direction: column;
+    }
+    
+    .table-controls button {
+        width: 100%;
+        margin-bottom: 5px;
+    }
+    
+    .chart-types {
+        justify-content: center;
+    }
+}
+
+/* PWA için özel stiller */
+.pwa-install-btn {
+    position: fixed;
+    bottom: 20px;
+    right: 20px;
+    width: 60px;
+    height: 60px;
+    border-radius: 50%;
+    background-color: #3498db;
+    color: white;
+    border: none;
+    box-shadow: 0 4px 12px rgba(52, 152, 219, 0.3);
+    z-index: 1000;
+    display: none; /* JavaScript ile kontrol edilecek */
+}
+
+.pwa-install-btn i {
+    font-size: 24px;
+}
+
+/* Ana ekrana ekleme animasyonu */
+@keyframes pulse-install {
+    0% { transform: scale(1); }
+    50% { transform: scale(1.1); }
+    100% { transform: scale(1); }
+}
+
+.pwa-install-btn.pulsing {
+    animation: pulse-install 2s infinite;
+}
+
+/* Offline modu için */
+.offline-mode {
+    opacity: 0.9;
+    filter: grayscale(20%);
+}
+
+.offline-warning {
+    background-color: #f39c12;
+    color: white;
+    padding: 10px;
+    text-align: center;
+    font-weight: bold;
+    position: fixed;
+    top: 0;
+    left: 0;
+    right: 0;
+    z-index: 10000;
+}
